@@ -7,6 +7,8 @@ drop_grace = 8
 [relay]
 location = ["se", "sto"]    # Stockholm
 ownership = "owned"         # Mullvad-owned servers only
+custom_list = "sto-good"    # Mullvad custom list (se-sto-wg-206 + 209); wins over location. 205/207/208
+                            # blackhole some Google/Fastly IPs (YouTube "no internet"). Remove to go back to plain sto.
 
 [settings]
 auto_connect = true
@@ -29,9 +31,9 @@ apps = ["Discord", "discord"]
 # sites that refuse Mullvad exits: the browser reaches them outside the tunnel through the bypass proxy
 # (`vpn-site add|rm|list|test DOMAIN` edits this; a localhost SOCKS5 proxy only connects to these, rest stays in the tunnel).
 # Amazon: "Ett oväntat fel har inträffat" on most loads from Mullvad (2026-11-11).
-sites = ["amazon.se", "amazon.com", "amazon.co.uk", "amazon.de", "amazon.fr", "amazon.it", "amazon.es",
-         "amazon.nl", "amazon.pl", "amazon.eu", "media-amazon.com", "ssl-images-amazon.com",
-         "images-amazon.com", "awswaf.com", "a2z.com"]
+sites = ["a2z.com", "amazon.co.uk", "amazon.com", "amazon.de", "amazon.es", "amazon.eu", "amazon.fr",
+         "amazon.it", "amazon.nl", "amazon.pl", "amazon.se", "awswaf.com", "elgiganten.se",
+         "images-amazon.com", "media-amazon.com", "ssl-images-amazon.com"]
 
 [competitive]
 action = "none"

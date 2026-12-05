@@ -815,14 +815,19 @@ def relay_choices(c):
     return rows
 
 
+def default_relay(c):
+    """mullvad `relay set` args for the default: [relay] custom_list if set, else [relay] location."""
+    cl = c["relay"].get("custom_list")
+    return ["custom-list", cl] if cl else ["location", *c["relay"]["location"]]
+
+
 def cmd_relay(args):
     c = cfg()
     if args and args[0] == "set":
         loc = args[1:] or ["default"]
-        if loc == ["default"]:
-            loc = list(c["relay"]["location"])
+        target = default_relay(c) if loc == ["default"] else ["location", *loc]
         intend("relay")
-        rc, out, err = mv("relay", "set", "location", *loc)
+        rc, out, err = mv("relay", "set", *target)
         if rc != 0:
             notify("Relay not changed", err or out, "normal"); sys.exit(1)
         return
@@ -832,12 +837,12 @@ def cmd_relay(args):
         if shutil.which(str(HOME / f".local/bin/{RICE}-deck")):
             run(str(HOME / f".local/bin/{RICE}-deck"), "hide", timeout=3)
     rows = relay_choices(c)
-    default = " ".join(c["relay"]["location"])
-    lines, keys = [f"★  Default  ·  {default}"], [c["relay"]["location"]]
+    default = c["relay"].get("custom_list") or " ".join(c["relay"]["location"])
+    lines, keys = [f"★  Default  ·  {default}"], [default_relay(c)]
     lines.append("↻  Reconnect (new relay, same place)"); keys.append(["reconnect"])
     for _, country, city, cc, cy, e in rows:
         d = f"  ·  DAITA {e['daita']}" if e["daita"] else ""
-        lines.append(f"{country}  ·  {city}  ({e['n']}{d})"); keys.append([cc, cy])
+        lines.append(f"{country}  ·  {city}  ({e['n']}{d})"); keys.append(["location", cc, cy])
     i = rofi_pick(lines, "RELAY")
     if i is None:
         return
@@ -845,7 +850,7 @@ def cmd_relay(args):
     if k == ["reconnect"]:
         intend("relay"); mv("reconnect"); return
     intend("relay")
-    mv("relay", "set", "location", *k)
+    mv("relay", "set", *k)
     if (live_status() or {}).get("state") not in ("connected", "connecting"):
         connect()
 
@@ -930,7 +935,7 @@ def cmd_setup():
         ("tunnel", "set", "daita", onoff(s.get("daita"))),
         ("tunnel", "set", "daita-direct-only", onoff(s.get("daita_direct_only"))),
         ("relay", "set", "ownership", c["relay"].get("ownership", "owned")),
-        ("relay", "set", "location", *c["relay"]["location"]),
+        ("relay", "set", *default_relay(c)),
     ]
     ok = True
     for st in steps:
