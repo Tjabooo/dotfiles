@@ -60,3 +60,11 @@ $pink:   #f15bb5;
 .clipdeck-page     { margin: 0 2px; }
 .clipdeck-span     { color: $violet; }
 .key.clipdeck-off  { background-color: $line; color: $dim; }
+
+// image previews: cover-cropped, rounded, outlined like the rest of the panel
+.clipdeck-thumb    { min-width: 112px; min-height: 63px; border-radius: 6px; border: 1px solid $line;
+                     background-color: $bg; background-size: cover; background-position: center;
+                     background-repeat: no-repeat; }
+.clipdeck-hit:hover .clipdeck-thumb { border-color: $violet; }
+.clipdeck-size     { font-size: 10px; color: $dim; margin-top: 2px; }
+.deck-item.clipdeck-pic { margin: 4px 0; }

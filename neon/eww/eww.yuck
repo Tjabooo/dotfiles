@@ -56,10 +56,16 @@
     (for it in {c.items}
       (eventbox :class "clipdeck-hit" :cursor "pointer"
                 :onclick "$HOME/.local/bin/clipdeck pick ${it.key} >/dev/null 2>&1 &"
-        (box :class "deck-item" :space-evenly false :spacing 10
-          (label :class "key clipdeck-key" :xalign 0.5 :text "${it.key}")
+        (box :class "deck-item ${it.thumb != '' ? 'clipdeck-pic' : ''}" :space-evenly false :spacing 10
+          (label :class "key clipdeck-key" :valign "center" :xalign 0.5 :text "${it.key}")
+          ;; images: a preview (clipdeck makes it) with format/size beside it
+          (box :class "clipdeck-thumb" :valign "center" :visible {it.thumb != ""}
+               :style {it.thumb != "" ? "background-image: url('file://${it.thumb}');" : ""})
+          (box :orientation "v" :valign "center" :space-evenly false :hexpand true :visible {it.thumb != ""}
+            (label :class "deck-label clipdeck-img" :xalign 0 :text "${it.dims}")
+            (label :class "clipdeck-size" :xalign 0 :text "${it.size}"))
           (label :class "deck-label ${it.img ? 'clipdeck-img' : ''}" :xalign 0 :hexpand true
-                 :limit-width 40 :text "${it.label}"))))))
+                 :visible {it.thumb == ""} :limit-width 40 :text "${it.label}"))))))
 
 (defwindow clipdeck
   :monitor 0
