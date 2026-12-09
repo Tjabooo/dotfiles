@@ -188,7 +188,7 @@ cat zprofile-tty1.zsh >> ~/.zprofile      # tty1 execs start-hyprland
 ## Install on a fresh machine
 
 ```sh
-for d in alacritty dunst fastfetch hypr mpv neon ohmyposh pacman rofi satty systemd waybar zed; do
+for d in alacritty dunst fastfetch hypr mpv neon npukit nvim ohmyposh pacman rofi satty systemd waybar wireplumber zed; do
   mkdir -p ~/.config/$d && cp -r $d/. ~/.config/$d/
 done
 cp mimeapps.list ~/.config/
