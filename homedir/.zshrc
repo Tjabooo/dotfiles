@@ -24,7 +24,8 @@ alias nightmode='brightnessctl s 2500'
 alias chat='chatgpt --ozone-platform=wayland'
 
 # Oh My Posh prompt (Zsh)
-eval "$(~/.local/bin/oh-my-posh init zsh --config ~/.config/ohmyposh/midnight-neon.omp.json)"
+_omp=~/.config/pattern/current/prompt.omp.json; [[ -r $_omp ]] || _omp=~/.config/ohmyposh/midnight-neon.omp.json   # prompt colours: pattern (SUPER+ALT+P)
+eval "$(~/.local/bin/oh-my-posh init zsh --config $_omp)"; unset _omp
 
 # Default editor
 export EDITOR=nvim

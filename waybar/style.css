@@ -3,17 +3,7 @@
    square panels, 3px violet bar on top, small bold uppercase tags, solid key chips,
    hover = panel + 3px accent edge on the left. No CSS letter-spacing (GTK clips the last letter). */
 
-@define-color base     #0f0f1e;
-@define-color surface  #1a1a2f;   /* eww $panel */
-@define-color overlay  #2a2a45;   /* eww $line  */
-@define-color text     #e0e0f0;
-@define-color subtext  #9d9dbf;
-@define-color muted    #6c6c8a;   /* eww $dim   */
-@define-color violet   #9b5de5;
-@define-color pink     #f15bb5;
-@define-color lavender #babbf1;
-@define-color cyan     #00c6ff;
-@define-color red      #ff5252;
+@import url("../pattern/current/colors.css");   /* palette: pattern (SUPER+ALT+P) */
 
 * {
     font-family: "JetBrainsMono Nerd Font", "Font Awesome 6 Free", "Noto Sans", sans-serif;
@@ -46,7 +36,7 @@ window#waybar.hidden {
 }
 
 /* ── Shared module look ──────────────────────────────────── */
-#custom-launcher, #workspaces, #mpris, #clock, #custom-updates, #custom-house, #custom-vpn, #tray,
+#custom-launcher, #workspaces, #mpris, #custom-shazam, #clock, #custom-updates, #custom-house, #custom-vpn, #tray,
 #custom-awake, #custom-dnd, #custom-npu, #cpu, #memory, #backlight, #pulseaudio, #language,
 #network, #battery, #custom-power {
     padding: 0 7px;
@@ -65,14 +55,14 @@ window#waybar.hidden {
 #status, #live, #io { padding: 0 3px; }
 
 /* left island: stats + now playing get their own columns after the workspaces */
-#stats, .modules-left #mpris {
+#stats, .modules-left #mpris, .modules-left #custom-shazam {
     border-left: 1px solid alpha(@overlay, 0.9);
     padding: 0 3px;
     margin-left: 4px;
 }
 
 /* hover = rofi's selected row: panel + accent edge */
-#mpris:hover, #clock:hover, #custom-updates:hover, #custom-house:hover, #custom-vpn:hover, #custom-awake:hover, #custom-dnd:hover, #custom-npu:hover,
+#mpris:hover, #custom-shazam:hover, #clock:hover, #custom-updates:hover, #custom-house:hover, #custom-vpn:hover, #custom-awake:hover, #custom-dnd:hover, #custom-npu:hover,
 #cpu:hover, #memory:hover, #backlight:hover, #pulseaudio:hover,
 #language:hover, #network:hover, #battery:hover {
     background: @surface;
@@ -136,6 +126,8 @@ window#waybar.hidden {
 
 #mpris { color: @text; }
 #mpris.paused { color: @muted; }
+#custom-shazam { color: @text; }
+#custom-shazam.idle, #custom-shazam.paused { color: @muted; }
 
 /* ── States ──────────────────────────────────────────────── */
 #custom-awake {

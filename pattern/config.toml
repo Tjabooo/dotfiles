@@ -1,0 +1,43 @@
+# pattern on unit-01 (neon rice). Docs: ~/workspace/pattern/examples/config.toml
+machine = "unit-01"
+home = "neon"
+rofi_theme = "~/.config/rofi/deck.rasi"
+
+[wallpaper]
+source = "~/.config/hypr/wallpapers/evangelion2.jpg"
+lock_source = "~/.config/hypr/wallpapers/eva_lock4.jpg"
+setter = "hyprpaper"
+monitors = ["eDP-1"]
+[wallpaper.keep]
+neon = "~/.config/hypr/wallpapers/evangelion2.jpg"
+[wallpaper.keep_lock]
+neon = "~/.config/hypr/wallpapers/eva_lock4.jpg"
+
+[reload]
+eww = ["~/.config/neon/eww"]
+background = ["/usr/bin/python3 ~/workspace/deckskin/deckskin install ~/.config/pattern/current/deckskin.toml --cursor --firefox --spotify >/dev/null 2>&1"]
+
+[hosts]
+magi = "arch-desktop"
+"unit-01" = "arch-laptop"
+geofront = "home-server"
+
+[[template]]
+src = "hyprlock.conf"
+dst = "~/.config/pattern/current/hyprlock.conf"
+
+[[template]]
+src = "dunstrc"
+dst = "~/.config/dunst/dunstrc.d/90-pattern.conf"
+
+[[template]]
+src = "discord.theme.css"
+dst = "~/.config/Vencord/themes/neon.theme.css"
+
+[[template]]
+src = "vesktop.theme.css"
+dst = "~/.config/vesktop/themes/neon.theme.css"
+
+[[template]]
+src = "prompt.omp.json"
+dst = "~/.config/pattern/current/prompt.omp.json"

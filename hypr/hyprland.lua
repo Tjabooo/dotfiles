@@ -48,7 +48,7 @@ hl.monitor({
     cm       = "srgb",
 })
 -- External (TV, projector, a monitor at uni): to the right of the laptop at its own best mode
-hl.monitor({ output = "", mode = "preferred", position = "auto", scale = "auto" })
+hl.monitor({ output = "HDMI-A-1", mode = "1920x1080@60", position = "auto", scale = "auto" })
 
 ------------------------------------------------------------------
 -- ENVIRONMENT
@@ -411,3 +411,18 @@ hl.bind("SUPER + ALT + G", hl.dsp.exec_cmd(bin .. "edgehop switch geofront"))  -
 hl.bind("SUPER + ALT + L", hl.dsp.exec_cmd(bin .. "edgehop view"))  -- remote view on/off: see magi's screen here while driving it
 hl.window_rule({ name = "edgehop-view-tear", match = { class = "^(edgehop-view)$" }, immediate = true })  -- remote view shows frames the moment they arrive
 -- <<< edgehop
+
+------------------------------------------------------------------
+-- PATTERN: colour schemes (SUPER+ALT+P). Its file sets borders, glow and the background colour
+-- from the active theme; `pattern set` re-runs it live with `hyprctl eval`.
+------------------------------------------------------------------
+hl.window_rule({
+    name   = "pattern-panel",
+    match  = { class = "^(dev\\.tjabo\\.pattern)$" },
+    float  = true,
+    center = true,
+    size   = { 1062, 720 },
+    opacity = "1.0 override 1.0 override",
+})
+hl.bind("SUPER + ALT + P", hl.dsp.exec_cmd(os.getenv("HOME") .. "/.local/bin/pattern panel"))  -- colour schemes
+pcall(dofile, os.getenv("HOME") .. "/.config/pattern/current/hyprland.lua")
