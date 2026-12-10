@@ -41,3 +41,8 @@ dst = "~/.config/vesktop/themes/neon.theme.css"
 [[template]]
 src = "prompt.omp.json"
 dst = "~/.config/pattern/current/prompt.omp.json"
+
+[vivaldi]
+font = "JetBrainsMono Nerd Font"
+radius = 0
+flags = ["--password-store=gnome-libsecret"]

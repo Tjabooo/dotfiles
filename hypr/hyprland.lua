@@ -27,7 +27,7 @@ local ON_AC = sysfs("/sys/class/power_supply/AC0/online") ~= "0"
 -- PROGRAMS
 ------------------------------------------------------------------
 local terminal = "alacritty"
-local browser  = "firefox"
+local browser  = HOME .. "/.local/bin/pattern-vivaldi launch"  -- Vivaldi, recoloured live by pattern
 local files    = "thunar"
 local launcher = "rofi -show drun"
 local discord  = HOME .. "/.local/bin/neon-vpn exclude discord"   -- outside the VPN: Cloudflare blocks Mullvad exits for Discord
