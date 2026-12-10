@@ -46,3 +46,11 @@ dst = "~/.config/pattern/current/prompt.omp.json"
 font = "JetBrainsMono Nerd Font"
 radius = 0
 flags = ["--password-store=gnome-libsecret"]
+
+[[template]]
+src = "fastfetch-logo.ans"
+dst = "~/.config/pattern/current/fastfetch-logo.ans"
+
+[[template]]
+src = "fastfetch.jsonc"
+dst = "~/.config/fastfetch/config.jsonc"

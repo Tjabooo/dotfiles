@@ -1,0 +1,60 @@
+// ~/.config/fastfetch/config.jsonc  —  EVA unit-01 (violet armour, fluorescent green)
+// Logo: unit01.ans, a half-block pixel head built from unit01.pix by ./build-logo.py
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+  "logo": {
+    "type": "file-raw",
+    "source": "~/.config/pattern/current/fastfetch-logo.ans",
+    "width": 36,
+    "height": 16,
+    "padding": { "top": 3, "left": 2, "right": 4 }
+  },
+  "display": {
+    "separator": " ",
+    "key": { "width": 9 },
+    "color": { "keys": "38;2;{{accent.ansi}}", "output": "38;2;{{fg.ansi}}" },
+    "percent": {
+      "type": ["bar", "num"],
+      "color": { "green": "38;2;{{accent2.ansi}}", "yellow": "38;2;{{warn.ansi}}", "red": "38;2;{{alert.ansi}}" }
+    },
+    "bar": {
+      "width": 10,
+      "char": { "elapsed": "■", "total": "■" },
+      "border": { "left": "", "right": "" },
+      "color": { "elapsed": "38;2;{{accent2.ansi}}", "total": "38;2;{{mix(accent,raised,0.86).ansi}}" }
+    }
+  },
+  "modules": [
+    {
+      "type": "title",
+      "format": "{#1;38;2;{{accent2.ansi}}}初号機 {#0;38;2;{{fg.ansi}}}{user-name}{#38;2;{{dim.ansi}}}@{#38;2;{{accent.ansi}}}{host-name}"
+    },
+    { "type": "custom", "format": "{#38;2;{{dim.ansi}}}EVANGELION TEST TYPE-01 · 汎用人型決戦兵器" },
+
+    { "type": "custom", "format": "{#38;2;{{accent2.ansi}}}▍{#38;2;{{fg.ansi}}}SYSTEM {#38;2;{{mix(accent,line,0.83).ansi}}}───────────────────────────" },
+    { "type": "os",       "key": "OS",      "format": "{name} {arch}" },
+    { "type": "kernel",   "key": "KERNEL",  "format": "{release}" },
+    { "type": "wm",       "key": "WM",      "format": "{pretty-name} {version} ({protocol-name})" },
+    { "type": "shell",    "key": "SHELL",   "format": "{pretty-name} {version}" },
+    { "type": "terminal", "key": "TERM",    "format": "{pretty-name}" },
+    { "type": "packages", "key": "PKGS",    "format": "{pacman} pacman · {flatpak-all} flatpak" },
+
+    { "type": "custom", "format": "{#38;2;{{accent2.ansi}}}▍{#38;2;{{fg.ansi}}}UNIT {#38;2;{{mix(accent,line,0.83).ansi}}}─────────────────────────────" },
+    { "type": "host",     "key": "HOST",    "format": "{family}" },
+    { "type": "cpu",      "key": "CPU",     "format": "{name} @ {freq-max}" },
+    { "type": "gpu",      "key": "GPU",     "format": "{name}" },
+    { "type": "display",  "key": "DISPLAY", "format": "{width}x{height} @ {refresh-rate} Hz · {inch}\"" },
+
+    { "type": "custom", "format": "{#38;2;{{accent2.ansi}}}▍{#38;2;{{fg.ansi}}}STATUS {#38;2;{{mix(accent,line,0.83).ansi}}}───────────────────────────" },
+    { "type": "uptime",   "key": "ACTIVE" },
+    { "type": "memory",   "key": "LCL",     "format": "{percentage-bar} {used} / {total}" },
+    { "type": "disk",     "key": "DISK",    "folders": "/", "format": "{size-percentage-bar} {size-used} / {size-total}" },
+    { "type": "battery",  "key": "POWER",   "format": "{capacity-bar} {capacity}" },
+    { "type": "wifi",     "key": "LINK",    "format": "{protocol} · {signal-quality}" },
+    "break",
+    {
+      "type": "custom",
+      "format": "{#38;2;{{deep.ansi}}}███{#38;2;{{accent.ansi}}}███{#38;2;{{soft.ansi}}}███{#38;2;{{accent2.ansi}}}███{#38;2;{{mix(accent2,white,0.55).ansi}}}███{#38;2;{{alert.ansi}}}███{#38;2;{{info.ansi}}}███"
+    }
+  ]
+}
