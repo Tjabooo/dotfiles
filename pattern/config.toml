@@ -60,3 +60,4 @@ dst = "~/.config/fastfetch/config.jsonc"
 "vivaldi.tabs.activation.prefer_related" = false # never jump back to the tab a link came from
 "vivaldi.tabs.cycle_by_recent_order" = false     # Ctrl+Tab in strip order
 "vivaldi.workspaces.enabled" = false            # no Workspaces button/feature
+"vivaldi.bookmarks.bar.visible" = true           # bookmarks bar under the address bar, like Firefox
