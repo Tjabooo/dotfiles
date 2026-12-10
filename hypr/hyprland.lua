@@ -282,6 +282,7 @@ hl.bind("SUPER + SHIFT + F23", hl.dsp.exec_cmd("gaiaui"))  -- GAIA UI
 hl.bind("SUPER + V",    hl.dsp.exec_cmd(bin .. "clipdeck show"))  -- clipboard (every machine)
 hl.bind("SUPER + SHIFT + T", hl.dsp.exec_cmd(bin .. "browser-handoff pick"))  -- continue browsing from another machine
 hl.bind("SUPER + SHIFT + A", hl.dsp.exec_cmd(terminal .. " --class archfleet --title Archfleet -e " .. bin .. "archfleet"))  -- fleet dashboard
+hl.bind("SUPER + SHIFT + L", hl.dsp.exec_cmd(HOME .. "/.local/bin/hearth"))  -- Hearth game launcher (magi's games stream here)
 
 -- Scratchpads
 hl.bind("SUPER + D",         hl.dsp.workspace.toggle_special("discord"))  -- Discord scratchpad
