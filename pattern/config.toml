@@ -59,3 +59,4 @@ dst = "~/.config/fastfetch/config.jsonc"
 "vivaldi.tabs.activation.on_close" = 2           # closing a tab activates the one to its right
 "vivaldi.tabs.activation.prefer_related" = false # never jump back to the tab a link came from
 "vivaldi.tabs.cycle_by_recent_order" = false     # Ctrl+Tab in strip order
+"vivaldi.workspaces.enabled" = false            # no Workspaces button/feature
