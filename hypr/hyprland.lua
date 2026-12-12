@@ -9,6 +9,8 @@
 --  After editing:  reload   (alias: hyprctl reload && hyprctl configerrors)
 --  Keybind cheat sheet: SUPER+/  — every bind with a trailing "-- comment" is listed there.
 
+do local h = loadfile((os.getenv("XDG_DATA_HOME") or (os.getenv("HOME") .. "/.local/share")) .. "/rice/hook.lua"); if h and h() then return end end -- rice switcher (orchard)
+
 local HOME = os.getenv("HOME")
 
 ------------------------------------------------------------------

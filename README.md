@@ -7,7 +7,7 @@ The desktop lives in `Tjabooo/dotfiles-desktop` ("ember"); this one is for media
 
 | repo path | goes to |
 |---|---|
-| `alacritty/ dunst/ fastfetch/ hypr/ mpv/ neon/ npukit/ nvim/ ohmyposh/ pacman/ satty/ systemd/ rofi/ waybar/ wireplumber/ zed/` | `~/.config/<same>` |
+| `alacritty/ dunst/ fastfetch/ hypr/ mpv/ neon/ npukit/ nvim/ ohmyposh/ orchard/ pacman/ rice/ satty/ systemd/ rofi/ waybar/ wireplumber/ zed/` | `~/.config/<same>` |
 | `vesktop/themes/` | `~/.config/vesktop/themes/` (Vesktop) and `~/.config/Vencord/themes/` (Discord + Vencord) |
 | `mimeapps.list` | `~/.config/mimeapps.list` |
 | `homedir/.zshrc .bashrc .bash_profile` | `~/` |
@@ -185,10 +185,23 @@ cat zprofile-tty1.zsh >> ~/.zprofile      # tty1 execs start-hyprland
   configfile are already in `grub-install-signed`'s module list.
 - Check the timing after a boot with `journalctl -b -u unit01-splash-hold`.
 
+## Switching to macOS (orchard)
+
+[orchard](https://github.com/Tjabooo/orchard) is a macOS Tahoe desktop that runs instead of neon
+without touching it. The first line after the header comment in `hypr/hyprland.lua` is the `rice`
+hook: when orchard is active, Hyprland loads orchard's config instead and this file stops there;
+otherwise the line does nothing.
+
+- `rice switch orchard` / `rice switch neon` (or `rice toggle`); in orchard, ⌃⌥⌘R or Apple menu → Switch to Neon.
+- `rice/rice.conf` tells orchard what neon is (`neon-session.target`) and which units it stands in
+  for while active (waybar, dunst, hyprpaper, hypridle; masked for that boot only).
+- `orchard/host.lua` holds this laptop's monitors, keyboard and extra binds for orchard mode.
+- Install: clone orchard to `~/workspace/orchard`, run `./install.sh`, copy `orchard/` and `rice/` here to `~/.config/`.
+
 ## Install on a fresh machine
 
 ```sh
-for d in alacritty dunst fastfetch hypr mpv neon npukit nvim ohmyposh pacman rofi satty systemd waybar wireplumber zed; do
+for d in alacritty dunst fastfetch hypr mpv neon npukit nvim ohmyposh orchard pacman rice rofi satty systemd waybar wireplumber zed; do
   mkdir -p ~/.config/$d && cp -r $d/. ~/.config/$d/
 done
 cp mimeapps.list ~/.config/
