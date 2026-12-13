@@ -20,7 +20,7 @@ alias disable-sleep='systemd-inhibit --what=idle:sleep --why="Temporary disable 
 
 PS1='[\u@\h \W]\$ '
 eval "$(~/.local/bin/oh-my-posh init bash --config ~/.config/ohmyposh/midnight-neon.omp.json)"
-fastfetch
+[[ "$(cat ~/.local/state/rice/active 2>/dev/null)" == orchard ]] || fastfetch   # no fetch banner in orchard (macOS Terminal look)
 # source ~/workspace/venv/bin/activate  # commented out by conda initialize
 export PATH=$PATH:/home/tjabo/.spicetify
 

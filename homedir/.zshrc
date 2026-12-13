@@ -31,7 +31,7 @@ eval "$(~/.local/bin/oh-my-posh init zsh --config $_omp)"; unset _omp
 export EDITOR=nvim
 
 # Fastfetch
-fastfetch
+[[ "$(cat ~/.local/state/rice/active 2>/dev/null)" == orchard ]] || fastfetch   # no fetch banner in orchard (macOS Terminal look)
 
 # Python venv
 # source ~/workspace/venv/bin/activate  # commented out by conda initialize
