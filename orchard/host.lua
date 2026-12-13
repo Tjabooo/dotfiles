@@ -20,6 +20,7 @@ return {
     },
     env = { HYPRLAND_USE_FRACTIONAL_SCALE = 1 },
     cursor_size = 24,
+    glass_blur = 0.3,   -- Liquid Glass blur: clearer than the default (Oliver 12-13)
     -- tty1 logs in by itself on this machine: the lock screen is the password prompt
     lock_on_start = io.open("/etc/systemd/system/getty@tty1.service.d/unit01-autologin.conf") ~= nil,
     extra = function(o)
