@@ -11,8 +11,8 @@ return {
     },
     input = {
         kb_layout  = "us,se",
-        kb_options = "grp:ctrl_space_toggle,fkeys:basic_13-24",
-        touchpad   = { natural_scroll = true, scroll_factor = 0.2 },
+        kb_options = "grp:win_space_toggle,fkeys:basic_13-24",
+        touchpad   = { natural_scroll = false, scroll_factor = 0.2 },   -- same direction as neon (Oliver 12-13)
     },
     devices = {
         { name = "asup1207:00-093a:3012-touchpad", sensitivity = 0.2 },
@@ -24,7 +24,6 @@ return {
     lock_on_start = io.open("/etc/systemd/system/getty@tty1.service.d/unit01-autologin.conf") ~= nil,
     extra = function(o)
         local bin = HOME .. "/.local/bin/"
-        hl.bind("SUPER + ALT + V", o.sh(bin .. "clipdeck show"))                       -- clipboard (every machine)
         hl.bind("SUPER + ALT + A", o.sh("kitty --class archfleet --title Archfleet -e " .. bin .. "archfleet"))
         hl.bind("SUPER + SHIFT + L", o.sh(bin .. "hearth"))
         hl.bind("SUPER + ALT + T", o.sh(bin .. "browser-handoff pick"))
