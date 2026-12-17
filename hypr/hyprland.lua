@@ -251,15 +251,6 @@ hl.window_rule({
     center = true,
 })
 
--- Satty (screenshot editor) opens as a centred floating window
-hl.window_rule({
-    name   = "satty",
-    match  = { class = "^(com\\.gabm\\.satty|satty)$" },
-    float  = true,
-    center = true,
-    size   = { "monitor_w*0.75", "monitor_h*0.75" },
-})
-
 ------------------------------------------------------------------
 -- LAYER RULES  (blur behind the bar and launcher)
 ------------------------------------------------------------------
@@ -339,13 +330,12 @@ end
 hl.bind("SUPER + mouse_down", hl.dsp.focus({ workspace = "e+1" }))  -- next workspace
 hl.bind("SUPER + mouse_up",   hl.dsp.focus({ workspace = "e-1" }))  -- previous workspace
 
--- Screenshots (satty: Enter copies + closes, saved copies go to ~/Pictures/Screenshots)
+-- Screenshots (no editor: saved to ~/Pictures/Screenshots + copied to the clipboard)
 local shot = bin .. "neon-shot "
-hl.bind("Print",         hl.dsp.exec_cmd(shot .. "region"))  -- region → editor
+hl.bind("Print",         hl.dsp.exec_cmd(shot .. "region"))  -- region → file + clipboard
 hl.bind("SHIFT + Print", hl.dsp.exec_cmd(shot .. "region-clip"))  -- region → clipboard
-hl.bind("ALT + Print",   hl.dsp.exec_cmd(shot .. "window"))  -- window → editor
-hl.bind("CTRL + Print",  hl.dsp.exec_cmd(shot .. "output"))  -- whole screen → editor
-hl.bind("SUPER + Print", hl.dsp.exec_cmd(shot .. "edit"))  -- edit last saved screenshot
+hl.bind("ALT + Print",   hl.dsp.exec_cmd(shot .. "window"))  -- window → file + clipboard
+hl.bind("CTRL + Print",  hl.dsp.exec_cmd(shot .. "output"))  -- whole screen → file + clipboard
 
 -- NPU (npukit: ~/workspace/npukit): everything below runs on the Ryzen AI NPU via FastFlowLM
 local npu  = bin .. "npu "
