@@ -1,13 +1,22 @@
 #!/bin/bash
-# neon-shot: the Print key binds. No editor: shots are saved to ~/Pictures/Screenshots
-# and copied to the clipboard in one go.
+# neon-shot: the Print key binds. Shots are saved to ~/Pictures/Screenshots and copied to
+# the clipboard in one go; only "edit" (SUPER+Print) opens an editor.
 #
 #   neon-shot region | window | output   save + copy
 #   neon-shot region-clip                region straight to the clipboard, not saved
+#   neon-shot edit                       region, then draw on it in satty (Enter copies, Ctrl+S saves)
 dir="$HOME/Pictures/Screenshots"
 mkdir -p "$dir"
 case ${1:-region} in
   region|window|output) exec hyprshot -z -s -m "${1:-region}" -o "$dir" ;;
   region-clip) exec hyprshot -z -s -m region --clipboard-only ;;
-  *) echo "usage: neon-shot region|window|output|region-clip" >&2; exit 2 ;;
+  edit)
+    # Through a temp file: a cancelled pick must not open satty with an empty image.
+    # cat waits for grim, which can outlive hyprshot.
+    tmp=$(mktemp --tmpdir="${XDG_RUNTIME_DIR:-/tmp}" neon-shot.XXXXXX.png)
+    trap 'rm -f "$tmp"' EXIT
+    hyprshot -z -s --raw -m region | cat >"$tmp"
+    [[ -s $tmp ]] || exit 0
+    satty --filename "$tmp" ;;
+  *) echo "usage: neon-shot region|window|output|region-clip|edit" >&2; exit 2 ;;
 esac

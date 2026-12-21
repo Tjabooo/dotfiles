@@ -7,7 +7,7 @@ The desktop lives in `Tjabooo/dotfiles-desktop` ("ember"); this one is for media
 
 | repo path | goes to |
 |---|---|
-| `alacritty/ dunst/ fastfetch/ hypr/ mpv/ neon/ npukit/ nvim/ ohmyposh/ orchard/ pacman/ rice/ systemd/ rofi/ waybar/ wireplumber/ zed/` | `~/.config/<same>` |
+| `alacritty/ dunst/ fastfetch/ hypr/ mpv/ neon/ npukit/ nvim/ ohmyposh/ orchard/ pacman/ rice/ satty/ systemd/ rofi/ waybar/ wireplumber/ zed/` | `~/.config/<same>` |
 | `vesktop/themes/` | `~/.config/vesktop/themes/` (Vesktop) and `~/.config/Vencord/themes/` (Discord + Vencord) |
 | `mimeapps.list` | `~/.config/mimeapps.list` |
 | `homedir/.zshrc .bashrc .bash_profile` | `~/` |
@@ -48,7 +48,7 @@ units, so they restart when they crash and log to `journalctl --user -u <name>`.
   Manual lock, suspend and lid handling keep working.
 - **hypridle**: dim (restores *your* brightness) → lock → screen off → suspend on battery only.
 - **neon-osd**: volume / brightness / mic keys with an on-screen bar (dunst).
-- **neon-shot**: Print-key screenshots via hyprshot, saved to `~/Pictures/Screenshots` and copied to the clipboard (no editor).
+- **neon-shot**: Print-key screenshots via hyprshot, saved to `~/Pictures/Screenshots` and copied to the clipboard; `SUPER+Print` opens the region in satty to draw on first.
 - **neon-update** (`update`): Arch news → `yay -Syu` → .pacnew → orphans → reboot hint.
 - **neon-keys** (`SUPER+/`): the desktop's keybind overlay (eww, `neon/eww/`), built live from the
   `-- comments` on the binds in hyprland.lua; Esc / Enter / `SUPER+/` close it. `keys` prints it in the terminal.
@@ -201,7 +201,7 @@ otherwise the line does nothing.
 ## Install on a fresh machine
 
 ```sh
-for d in alacritty dunst fastfetch hypr mpv neon npukit nvim ohmyposh orchard pacman rice rofi systemd waybar wireplumber zed; do
+for d in alacritty dunst fastfetch hypr mpv neon npukit nvim ohmyposh orchard pacman rice rofi satty systemd waybar wireplumber zed; do
   mkdir -p ~/.config/$d && cp -r $d/. ~/.config/$d/
 done
 cp mimeapps.list ~/.config/
@@ -209,7 +209,7 @@ cp -r homedir/. ~/
 systemctl --user daemon-reload
 # packages the config expects:
 sudo pacman -S --needed hyprland hyprlock hypridle hyprpaper hyprshot hyprpolkitagent \
-  xdg-desktop-portal-hyprland waybar dunst rofi cliphist wl-clipboard brightnessctl \
+  xdg-desktop-portal-hyprland waybar dunst rofi satty cliphist wl-clipboard brightnessctl \
   playerctl pacman-contrib zoxide pkgfile alacritty kitty yazi mpv ttf-jetbrains-mono-nerd jq
 yay -S eww   # keybind overlay (AUR)
 ```
