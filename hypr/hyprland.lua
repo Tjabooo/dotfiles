@@ -145,6 +145,10 @@ hl.config({
         middle_click_paste       = false,   -- same as the desktop; set true to get X11-style middle-click paste back
     },
 
+    render = {
+        cm_auto_hdr = 0,   -- never flip the panel to HDR/wide gamut for fullscreen apps (Vivaldi video; same fix as the desktop)
+    },
+
     cursor = {
         no_hardware_cursors = true,
     },
