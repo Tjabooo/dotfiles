@@ -45,6 +45,8 @@ function y() { local t="$(mktemp)"; yazi "$@" --cwd-file="$t"; local d="$(cat "$
 export PATH="$HOME/.pyenv/bin:$PATH"
 eval "$(pyenv init -)"
 eval "$(pyenv virtualenv-init -)"
+# virt-manager runs "env python3", which pyenv shadows; it needs Arch's python (gi)
+alias virt-manager="/usr/bin/python3 /usr/bin/virt-manager"
 
 HISTFILE=~/.zsh_history
 HISTSIZE=50000
